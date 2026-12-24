@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { api, getAuthToken, setAuthToken } from '../services/api';
+import { api, getApiBaseUrl, getAuthToken, setAuthToken } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -8,7 +8,10 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(Boolean(getAuthToken()));
 
   useEffect(() => {
-    if (!getAuthToken()) return;
+    if (!getAuthToken() || !getApiBaseUrl()) {
+      setLoading(false);
+      return;
+    }
     api('/auth/me')
       .then((payload) => setUser(payload.user))
       .catch(() => setAuthToken(''))

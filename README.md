@@ -217,7 +217,7 @@ Real Mistral and Exotel calls require their respective paid/account credentials 
 
 Deploy the client to an HTTPS URL, then open that URL in Chrome on Android or Safari on iOS. Use the browser menu’s **Install app** or **Add to Home Screen** option. No Java, Android SDK, Gradle, or APK build is required.
 
-The PWA includes an install manifest, app icons, and an offline static app shell. API responses and authenticated data are not cached; account, AI, and provider features require an internet connection.
+The PWA includes an install manifest, app icons, and an offline static app shell. API responses and authenticated data are not cached; account, AI, and provider features require an internet connection. On a new deployment, complete **API Setup** with the backend HTTPS URL, including `/api`; it is stored only in that browser.
 
 ## 11. Android APK
 

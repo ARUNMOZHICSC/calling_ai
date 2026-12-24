@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import ApiSetup from './pages/ApiSetup';
+import { getApiBaseUrl } from './services/api';
 
 function Protected({ children }) {
   const { user, loading } = useAuth();
@@ -11,6 +13,7 @@ function Protected({ children }) {
 
 export default function App() {
   const { user } = useAuth();
+  if (!getApiBaseUrl()) return <ApiSetup />;
   return (
     <Routes>
       <Route path="/login" element={user ? <Navigate to="/app" replace /> : <Login />} />
