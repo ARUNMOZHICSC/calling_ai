@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #05070d;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.glass-panel {
+  @apply rounded-2xl border border-white/10 bg-jarvis-panel/70 shadow-glow backdrop-blur-xl;
+}
+
+.stat-card {
+  @apply p-5;
+}
+
+.form-input {
+  @apply w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-jarvis-cyan/60 focus:ring-2 focus:ring-jarvis-cyan/10;
+}
+
+.btn-primary, .btn-secondary, .btn-danger, .btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition;
+}
+
+.btn-primary {
+  @apply bg-jarvis-cyan text-black hover:bg-cyan-300;
+}
+
+.btn-secondary {
+  @apply border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10;
+}
+
+.btn-danger {
+  @apply border border-rose-500/20 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20;
+}
+
+.btn-ghost {
+  @apply text-slate-400 hover:bg-white/5 hover:text-white;
+}
+
+
+.waveform span {
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(#22d3ee, #3b82f6);
+  animation: waveform 1s ease-in-out infinite;
+}
+
+.waveform span:nth-child(2) { animation-delay: 0.15s; }
+.waveform span:nth-child(3) { animation-delay: 0.3s; }
+.waveform span:nth-child(4) { animation-delay: 0.45s; }
+.waveform span:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes waveform {
+  0%, 100% { height: 8px; opacity: 0.5; }
+  50% { height: 28px; opacity: 1; }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+}

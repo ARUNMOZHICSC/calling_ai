@@ -7,3 +7,10 @@ dist/
 .DS_Store
 coverage/
 __pycache__/
+.capacitor/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab

@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: jarvis-api
+    runtime: node
+    repo: https://github.com/ARUNMOZHICSC/calling_ai.git
+    branch: vibe/jarvis-ai-a3b49f
+    buildCommand: npm install
+    startCommand: npm run start -w server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: CLIENT_URL
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: MISTRAL_MODEL
+        value: mistral-small-latest
+      - key: EXOTEL_API_KEY
+        sync: false
+      - key: EXOTEL_API_TOKEN
+        sync: false
+      - key: EXOTEL_SID
+        sync: false
+      - key: EXOTEL_CALLER_ID
+        sync: false
+      - key: EXOTEL_WEBHOOK_SECRET
+        generateValue: true
