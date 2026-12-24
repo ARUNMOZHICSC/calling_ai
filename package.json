@@ -15,7 +15,8 @@
     "client": "npm run dev -w client",
     "cap:add": "cap add android",
     "android:sync": "npm run build && cap sync android",
-    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:debug": "npm run android:sync && node scripts/build-android.mjs assembleDebug",
+    "android:release": "npm run android:sync && node scripts/build-android.mjs assembleRelease"
   },
   "devDependencies": {
     "@capacitor/android": "^8.7.2",

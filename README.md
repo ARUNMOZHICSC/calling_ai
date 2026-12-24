@@ -225,6 +225,6 @@ export VITE_API_URL=https://api.example.com/api
 npm run android:debug
 ```
 
-The debug APK is written to `android/app/build/outputs/apk/debug/`. For a release build, configure a release keystore and use Android Studio or `./gradlew assembleRelease` from `android/`. Keep signing credentials out of source control.
+The debug APK is written to `android/app/build/outputs/apk/debug/`. For a release build, configure a release keystore and run `npm run android:release`, or use Android Studio. Keep signing credentials out of source control.
 
 The API server allows the Capacitor `https://localhost` origin in addition to the configured dashboard origin. Browser speech features depend on Android WebView support; text chat remains the fallback when speech recognition or synthesis is unavailable.
