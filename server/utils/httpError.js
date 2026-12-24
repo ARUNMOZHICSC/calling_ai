@@ -1,0 +1,11 @@
+export class HttpError extends Error {
+  constructor(status, message, details) {
+    super(message);
+    this.status = status;
+    this.details = details;
+  }
+}
+
+export function httpError(status, message, details) {
+  return new HttpError(status, message, details);
+}
