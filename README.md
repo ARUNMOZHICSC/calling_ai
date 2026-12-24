@@ -213,7 +213,13 @@ npm run build -w client
 
 Real Mistral and Exotel calls require their respective paid/account credentials and network access. No fake provider responses are used as production functionality.
 
-## 10. Android APK
+## 10. Install on a phone (PWA)
+
+Deploy the client to an HTTPS URL, then open that URL in Chrome on Android or Safari on iOS. Use the browser menu’s **Install app** or **Add to Home Screen** option. No Java, Android SDK, Gradle, or APK build is required.
+
+The PWA includes an install manifest, app icons, and an offline static app shell. API responses and authenticated data are not cached; account, AI, and provider features require an internet connection.
+
+## 11. Android APK
 
 The repository includes a Capacitor Android project. To build it, use a development machine with JDK 17, Android SDK, and Gradle available. The sandbox used for source delivery does not include Java or the Android SDK, so an APK is not built there.
 
