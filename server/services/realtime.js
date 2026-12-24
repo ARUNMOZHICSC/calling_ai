@@ -6,7 +6,7 @@ let io;
 
 export function initializeRealtime(server) {
   io = new Server(server, {
-    cors: { origin: config.clientUrl, credentials: true }
+    cors: { origin: [config.clientUrl, 'https://localhost', 'http://localhost'], credentials: true }
   });
   io.use((socket, next) => {
     try {

@@ -1,0 +1,9 @@
+{
+  "appId": "com.jarvis.personal",
+  "appName": "JARVIS",
+  "webDir": "client/dist",
+  "backgroundColor": "#05070d",
+  "server": {
+    "androidScheme": "https"
+  }
+}

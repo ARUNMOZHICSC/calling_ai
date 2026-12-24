@@ -12,9 +12,15 @@
     "start": "npm run start -w server",
     "test": "npm test -w server",
     "server": "npm run dev -w server",
-    "client": "npm run dev -w client"
+    "client": "npm run dev -w client",
+    "cap:add": "cap add android",
+    "android:sync": "npm run build && cap sync android",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
     "concurrently": "^9.1.2"
   }
 }

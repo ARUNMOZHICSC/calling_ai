@@ -212,3 +212,19 @@ npm run build -w client
 ```
 
 Real Mistral and Exotel calls require their respective paid/account credentials and network access. No fake provider responses are used as production functionality.
+
+## 10. Android APK
+
+The repository includes a Capacitor Android project. To build it, use a development machine with JDK 17, Android SDK, and Gradle available. The sandbox used for source delivery does not include Java or the Android SDK, so an APK is not built there.
+
+Set `VITE_API_URL` to the public HTTPS API origin, including `/api`. Do not use a loopback address in the Android app:
+
+```bash
+npm install
+export VITE_API_URL=https://api.example.com/api
+npm run android:debug
+```
+
+The debug APK is written to `android/app/build/outputs/apk/debug/`. For a release build, configure a release keystore and use Android Studio or `./gradlew assembleRelease` from `android/`. Keep signing credentials out of source control.
+
+The API server allows the Capacitor `https://localhost` origin in addition to the configured dashboard origin. Browser speech features depend on Android WebView support; text chat remains the fallback when speech recognition or synthesis is unavailable.

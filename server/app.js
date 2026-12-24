@@ -19,7 +19,7 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 const app = express();
 app.disable('x-powered-by');
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: config.clientUrl, credentials: true }));
+app.use(cors({ origin: [config.clientUrl, 'https://localhost', 'http://localhost'], credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: false, limit: '1mb' }));
 app.use('/api', rateLimit({
